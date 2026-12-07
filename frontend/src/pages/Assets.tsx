@@ -1,0 +1,5 @@
+import { type ReactNode } from 'react'
+import { Asset } from '../types'
+import Badge from '../components/Badge'
+export default function Assets({ assets, onSelectAsset }: { assets: Asset[]; onSelectAsset: (asset: Asset) => void }) { return <Page title="Grid assets" kicker="ASSET REGISTRY" sub="The fictional GridSync demonstration network, organized for sensing and future analysis."><div className="asset-grid">{assets.map((asset) => <button className="asset-card panel" key={asset.id} onClick={() => onSelectAsset(asset)}><div className="asset-symbol">{asset.asset_type.slice(0, 2)}</div><div className="asset-card-copy"><div className="asset-title"><h3>{asset.name}</h3><Badge value={asset.status} /></div><span className="mono">{asset.id}</span><p>{asset.zone} · {asset.sensor_ids.length} associated sensor{asset.sensor_ids.length === 1 ? '' : 's'}</p></div><span className="arrow">↗</span></button>)}</div></Page> }
+function Page({ title, kicker, sub, children }: { title: string; kicker: string; sub: string; children: ReactNode }) { return <><div className="page-intro"><div><span className="eyebrow">{kicker}</span><h1>{title}</h1><p>{sub}</p></div></div>{children}</> }

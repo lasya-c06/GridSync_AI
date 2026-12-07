@@ -1,0 +1,16 @@
+export type Quality = 'VALID' | 'SUSPECT' | 'INVALID' | 'MISSING'
+export type ConnectionState = 'CONFIGURED' | 'REPORTING' | 'STALE' | 'DISABLED' | 'INTERRUPTED'
+export type AssetStatus = 'ONLINE' | 'OFFLINE' | 'UNKNOWN' | 'WARNING'
+
+export interface TelemetryRecord { id: string; sensor_id: string; asset_id: string; timestamp: string; voltage: number | null; current: number | null; active_power: number | null; reactive_power: number | null; frequency: number | null; power_factor: number | null; source: string; quality: Quality; quality_notes: string; metadata: Record<string, unknown> }
+export interface Sensor { id: string; name: string; asset_id: string; asset_name?: string; measurement_types: string[]; source: string; enabled: boolean; connection_state: ConnectionState; last_seen: string | null; latest_measurement: TelemetryRecord | null; metadata: Record<string, unknown> }
+export interface Asset { id: string; name: string; asset_type: string; zone: string; parent_id: string | null; status: AssetStatus; metadata: Record<string, unknown>; sensor_ids: string[] }
+export interface QualitySummary { valid: number; suspect: number; invalid: number; missing: number; duplicates: number; out_of_order: number; stale_sensors: number; total: number }
+export interface DashboardSummary { total_assets: number; active_sensors: number; sensors_with_issues: number; latest_aggregate_power: number | null; average_frequency: number | null; average_voltage: number | null; measurements_received: number; data_quality: QualitySummary; latest_timestamp: string | null; source_label: string }
+export interface SimulatorStatus { running: boolean; paused: boolean; scenario: string; interval_seconds: number; seed: number | null; last_generated_at: string | null }
+export interface PageProps { assets: Asset[]; sensors: Sensor[]; history: TelemetryRecord[]; summary: DashboardSummary | null; simulator: SimulatorStatus | null; onRefresh: () => void; onSelectAsset: (asset: Asset) => void; selectedAsset: Asset | null }
+export type DetectionSeverity = 'INFO' | 'WARNING' | 'CRITICAL'
+export type DetectionStatus = 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED'
+export interface DetectionRule { id: string; name: string; description: string; kind: string; measurement: string | null; enabled: boolean; severity: DetectionSeverity; configuration: Record<string, number | string>; updated_at: string }
+export interface DetectionEvent { id: string; group_key: string; rule_id: string; rule_name: string; rule_description: string; severity: DetectionSeverity; status: DetectionStatus; sensor_id: string | null; asset_id: string | null; measurement: string | null; observed_value: number | null; threshold: number | null; reference_value: number | null; quality: Quality | null; message: string; timestamp: string; first_detected_at: string; last_observed_at: string; acknowledged_at: string | null; resolved_at: string | null; occurrence_count: number; source_label: string; metadata: Record<string, unknown> }
+export interface DetectionSummary { open_events: number; critical_events: number; warning_events: number; info_events: number; acknowledged_events: number; resolved_recent: number; total_events: number; last_evaluated_at: string | null; source_label: string }

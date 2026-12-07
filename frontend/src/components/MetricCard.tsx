@@ -1,0 +1,2 @@
+import { ReactNode } from 'react'
+export default function MetricCard({ label, value, unit, detail, icon, accent = 'cyan' }: { label: string; value: string | number; unit?: string; detail?: string; icon?: ReactNode; accent?: string }) { return <div className={`metric-card ${accent}`}><div className="metric-top"><span className="eyebrow">{label}</span><span className="metric-icon">{icon}</span></div><div className="metric-value">{value}{unit && <small>{unit}</small>}</div>{detail && <div className="metric-detail">{detail}</div>}</div> }
